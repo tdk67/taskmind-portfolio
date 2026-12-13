@@ -1,5 +1,27 @@
 [
   {
+    "id": "zero-trust-mcp-gateway",
+    "title": "ZeroTrustMCPGateway — 4-Hop Zero-Trust MCP Security Lab",
+    "date": "2026-12-13",
+    "description": "A **100% local, reproducible zero-trust security engineering lab** for enterprise AI agents: 4-hop OAuth 2.1 audience-bound token exchange, an **Open-Closed MCP Governance Gateway**, dynamic short-lived **OpenBao** secrets and isolated PostgreSQL databases behind a thin Customer Support Desk — with a live attack-test suite proving zero privilege passthrough.",
+    "fullDescription": "**ZeroTrustMCPGateway** addresses the three top threats of enterprise AI agents that connect via MCP: agents inheriting excessive human privileges, upstream tokens leaking across hops, and indirect prompt injection when perimeter auth is the only control.\n\n**4-hop audience-narrowing token exchange (RFC 8693)** — `User_Token → Token_A → Token_G → Token_B` via Keycloak 26.2.5 `SAME_SESSION` exchanges. Every downstream service (web-bff, ai-agent, mcp-gateway, tickets-mcp-server, tickets-api) receives a separate, narrowly scoped, audience-bound JWT with **zero passthrough** of upstream credentials.\n\n**Open-Closed MCP Governance Gateway** — a stateless MCP proxy (Streamable HTTP, 2025-11-25) with RFC 9728 Protected Resource Metadata and a pluggable `PolicyRegistry` enforcing `JwtAuthRule`, `AllowlistRule`, `PrivilegeCeilingRule` and `SchemaValidationRule` — new governance policies plug in without touching gateway core.\n\n**Dynamic short-lived secrets** — OpenBao 2.1.0 (community Vault fork) AppRole credentials delivered via RAM-only `tmpfs` (mode 0400) pinned by a network-isolated `secrets-holder`; per-service dynamic PostgreSQL roles with `<= 300s` DB leases and `pg_terminate_backend` revocation, credit audit via HMAC-SHA256 into an append-only `audit` database (`SET ROLE` Alembic migrations).\n\n**Defense-in-depth topology** — Apache APISIX 3.11.0 in front of `tickets-api` (JWKS JWT validation, header stripping, per-`(sub, azp)` rate limiting), CSRF/CSP-hardened BFF with server-side sessions, IDOR removed by deriving `sub` strictly from verified JWTs.\n\n**Verified with a live attack suite** — Milestone A complete: **136 unit + 28 integration tests** across `T-AUTH`/`T-CRUD`/`T-DISC` and attack tests `AT-1` (privilege ceiling), `AT-2` (zero passthrough) and `AT-3` (IDOR/prompt-injection) run against the real running Compose stack. Interactive **Three.js 3D architecture & threat visualizer** in `demo/` deploys as a zero-build static site. Milestones B–D (HITL step-up + Transit JWS, full Web UI, telemetry/rate limits) are roadmap-planned.\n\n**Stack:** Python 3.12, FastAPI/uvicorn, MCP Python SDK, Keycloak, Apache APISIX, OpenBao, PostgreSQL 16, Docker Compose (14-network hardened topology), Alembic/asyncpg, `uv` lockfile, pytest integration harness.",
+    "githubUrl": "https://github.com/tdk67/zero-trust-mcp-gateway",
+    "deployedUrl": "https://zero-trust-mcp-gateway-gfgj02zq3-tamas-projects-5611fb7b.vercel.app",
+    "linkedinUrl": "https://lnkd.in/p/ef6mS2XU",
+    "videoUrl": null,
+    "videoLabel": null,
+    "reportUrl": null,
+    "devpostUrl": null,
+    "reportLabel": null,
+    "tags": [
+      "python",
+      "security",
+      "infra",
+      "ai",
+      "backend"
+    ]
+  },
+  {
     "id": "robot-test-wizard",
     "title": "Robot Test Wizard — Grounded AI-Driven Test Automation Framework",
     "date": "2026-10-23",
