@@ -1,5 +1,30 @@
 [
   {
+    "id": "quill-db",
+    "title": "QuillDB — Local-First Knowledge Synthesis & Visualization Studio",
+    "date": "2026-12-14",
+    "description": "A **local-first NotebookLM-style studio** that turns CSV/Excel exports and technical documents into a navigable, queryable knowledge base: hybrid SQLite FTS+vector retrieval (bge-small-en-v1.5 ONNX embeddings), grounded AI Q&A with citation verification, auto foreign-key detection with Mermaid ER diagrams, sandboxed read-only SQL, and self-contained offline HTML+ZIP site generation.",
+    "fullDescription": "**QuillDB** is a fully local, privacy-first alternative to NotebookLM-style tooling: your files never leave the machine (only chat completions call OpenRouter through a backend proxy).\n\n**Ingestion pipeline** \\u2014 parses CSV/XLSX/PDF/TXT/MD, infers column types (dates/numbers/leading zeros), normalizes rows, detects candidate foreign keys (name/containment/cardinality scoring with an established threshold model), chunks documents heading-aware (450 tokens, 15% overlap, hard-split safety), and embeds them locally with the quantized `Xenova/bge-small-en-v1.5` (384-dim) via ONNX runtime.\n\n**Hybrid retrieval** \\u2014 a 3-connection SQLite layer separates a read-write ingest handle (vec0 + FTS5), a read-only zero-extension query handle, and a read-only vector/FTS retrieval handle; Reciprocal Rank Fusion combines vector similarity, BM25 keyword search, and structured table metadata into a bounded candidate set.\n\n**Grounded agent** \\u2014 an 8-step agent loop with deterministic `[[sql:...]]` and `[[cite:...]]` verification: tool-call traces, per-step USD cost, abstention on out-of-corpus or contradictory input, and a citation verifier that re-checks claims against retrieved chunks. SQL is AST-validated by `node-sql-parser` against a strict table allowlist and executed in an isolated read-only child worker with a 5s timeout.\n\n**Security by design** \\u2014 loopback-only binding and Host/Origin allowlisting (NAC-1.x), CSP-protected generated sites, XSS-escaped JSON, and no API keys exposed to the browser.\n\n**Offline export** \\u2014 generates a self-contained HTML site (hash-routed detail pages, FK index, search box, Mermaid ER diagrams) with ZIP packaging, fully `file://` compatible.\n\n**Quality** \\u2014 79-test Vitest suite covering chunker size/overlap/headings, embedder load/pooling/speed/cache, retrieval FTS+vector+hybrid, SQL allowlist/attack corpus/timeout, agent/citation/abstention, site generator XSS/file-protocol/zip, FK precision/recall, and a reproducible offline evaluation regression (`test:eval:report`).",
+    "githubUrl": "https://github.com/tdk67/quill-db",
+    "deployedUrl": "https://taskmind-ai.com/quill-db/",
+    "linkedinUrl": null,
+    "videoUrl": null,
+    "videoLabel": null,
+    "reportUrl": null,
+    "devpostUrl": null,
+    "reportLabel": null,
+    "tags": [
+      "typescript",
+      "react",
+      "ai",
+      "sqlite",
+      "vector-search",
+      "rag",
+      "fullstack",
+      "backend"
+    ]
+  },
+  {
     "id": "zero-trust-mcp-gateway",
     "title": "ZeroTrustMCPGateway — 4-Hop Zero-Trust MCP Security Lab",
     "date": "2026-12-13",
